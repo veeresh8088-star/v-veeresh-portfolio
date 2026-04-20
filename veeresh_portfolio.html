@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="V Veeresh - AI Full Stack Developer & Data Engineer | Building scalable data pipelines, RAG systems & intelligent applications | JSSATE Bengaluru '26">
+    <title>V Veeresh | AI Full Stack & Data Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --accent: #00d4ff;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #00d4ff;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #00d4ff;
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 212 255 / 0.15);
+        }
+        
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .glow {
+            text-shadow: 0 0 20px rgb(0 212 255);
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a0a] text-slate-100 font-['Inter']">
+    <!-- NAVBAR -->
+    <nav class="bg-[#0a0a0a]/90 backdrop-blur-lg border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-[#00d4ff] rounded-2xl flex items-center justify-center text-[#0a0a0a] font-bold text-2xl">V</div>
+                <h1 class="text-2xl font-semibold tracking-tighter font-['Space_Grotesk']">V Veeresh</h1>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#certifications" class="nav-link">Certifications</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="https://linkedin.com/in/v-veeresh" target="_blank" 
+                   class="flex items-center gap-2 px-5 py-2.5 rounded-3xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-medium">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/veeresh8088-star" target="_blank" 
+                   class="flex items-center gap-2 px-5 py-2.5 rounded-3xl bg-[#00d4ff] hover:bg-[#00b8e0] text-[#0a0a0a] font-semibold text-sm">
+                    <i class="fab fa-github"></i>
+                    GitHub
+                </a>
+                <button onclick="downloadResume()" 
+                        class="flex items-center gap-2 px-6 py-2.5 rounded-3xl bg-transparent border-2 border-[#00d4ff] text-[#00d4ff] hover:bg-[#00d4ff] hover:text-[#0a0a0a] font-semibold text-sm">
+                    <i class="fa-solid fa-download"></i>
+                    Resume
+                </button>
+                
+                <!-- Mobile Menu -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                    <i class="fa-solid fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0a] border-t border-slate-800 px-8 py-6">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="#about" onclick="toggleMobileMenu()" class="nav-link">About</a>
+                <a href="#experience" onclick="toggleMobileMenu()" class="nav-link">Experience</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="nav-link">Projects</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="nav-link">Skills</a>
+                <a href="#education" onclick="toggleMobileMenu()" class="nav-link">Education</a>
+                <a href="#certifications" onclick="toggleMobileMenu()" class="nav-link">Certifications</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg pt-20 pb-24">
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-3xl text-sm mb-6 border border-slate-700">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                    </span>
+                    AVAILABLE FOR FULL-TIME ROLES • GRADUATING JUNE 2026
+                </div>
+                
+                <h1 class="text-7xl md:text-8xl font-bold leading-none tracking-tighter font-['Space_Grotesk'] glow">
+                    V VEERESH
+                </h1>
+                <p class="text-4xl md:text-5xl font-medium text-[#00d4ff] mt-3">AI Full Stack • Data Engineer</p>
+                
+                <p class="mt-8 text-xl text-slate-300 max-w-lg">
+                    Turning complex data into intelligent systems. 
+                    Built RAG pipelines, production ETL workflows, and deployed scalable AI solutions that reduced latency by 30%.
+                </p>
+                
+                <div class="flex items-center gap-4 mt-10">
+                    <a href="#projects" 
+                       class="px-8 py-5 bg-[#00d4ff] hover:bg-[#00b8e0] text-[#0a0a0a] rounded-3xl font-semibold text-lg flex items-center gap-3 group">
+                        SEE MY WORK
+                        <i class="fa-solid fa-arrow-right group-active:rotate-45"></i>
+                    </a>
+                    
+                    <a href="mailto:veereshv2004@gmail.com" 
+                       class="px-8 py-5 border border-slate-400 hover:border-[#00d4ff] rounded-3xl font-medium text-lg flex items-center gap-3">
+                        <i class="fa-solid fa-envelope"></i>
+                        Get in touch
+                    </a>
+                    
+                    <div class="flex items-center gap-8 ml-6 text-2xl">
+                        <a href="https://linkedin.com/in/v-veeresh" target="_blank" class="hover:text-[#00d4ff]"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/veeresh8088-star" target="_blank" class="hover:text-[#00d4ff]"><i class="fab fa-github"></i></a>
+                        <a href="tel:+918088751614" class="hover:text-[#00d4ff]"><i class="fa-solid fa-phone"></i></a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-12 mt-16">
+                    <div>
+                        <div class="text-4xl font-semibold stat-number" id="stat-1">30%</div>
+                        <div class="text-slate-400">Latency reduction</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-semibold stat-number" id="stat-2">20%</div>
+                        <div class="text-slate-400">Query performance boost</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-semibold stat-number" id="stat-3">3</div>
+                        <div class="text-slate-400">Production deployments</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right visual -->
+            <div class="md:col-span-5 relative">
+                <div class="bg-gradient-to-br from-[#00d4ff]/10 to-transparent border border-[#00d4ff]/30 rounded-3xl p-2 backdrop-blur-xl">
+                    <div class="bg-[#111827] rounded-3xl p-8 shadow-2xl">
+                        <div class="flex justify-between items-center mb-8">
+                            <div class="flex items-center gap-3">
+                                <div class="w-4 h-4 bg-emerald-500 rounded-full animate-pulse"></div>
+                                <div class="font-mono text-emerald-400 text-sm">LIVE PIPELINE</div>
+                            </div>
+                            <div class="text-xs font-mono text-slate-400">RAG • ETL • AWS</div>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="h-3 bg-slate-800 rounded-3xl overflow-hidden">
+                                <div class="h-full w-[83%] bg-gradient-to-r from-[#00d4ff] to-emerald-400 rounded-3xl"></div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div class="bg-slate-900/70 rounded-2xl py-4 text-xs font-medium">Python + Pandas</div>
+                                <div class="bg-slate-900/70 rounded-2xl py-4 text-xs font-medium">Spring Boot</div>
+                                <div class="bg-slate-900/70 rounded-2xl py-4 text-xs font-medium">Docker + EC2</div>
+                            </div>
+                            <div class="text-center text-[#00d4ff] font-mono text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i>
+                                DEPLOYED • SCALABLE • PRODUCTION READY
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Floating badges -->
+                <div class="absolute -top-6 -right-6 bg-slate-900 border border-[#00d4ff] text-[#00d4ff] px-6 py-3 rounded-3xl flex items-center gap-2 text-sm font-medium shadow-xl">
+                    <i class="fa-solid fa-rocket"></i>
+                    RAG Pipeline Live
+                </div>
+                
+                <div class="absolute -bottom-4 -left-4 bg-slate-900 border border-emerald-400 text-emerald-400 px-6 py-3 rounded-3xl flex items-center gap-2 text-sm font-medium shadow-xl">
+                    <i class="fa-solid fa-database"></i>
+                    ETL Optimized
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="max-w-screen-2xl mx-auto px-8 py-20 border-b border-slate-800">
+        <div class="grid md:grid-cols-12 gap-16">
+            <div class="md:col-span-4">
+                <h2 class="section-header text-5xl font-semibold tracking-tighter font-['Space_Grotesk']">Hi, I'm Veeresh 👋</h2>
+            </div>
+            <div class="md:col-span-8 text-lg text-slate-300 leading-relaxed">
+                Final-year Information Science student at JSS Academy of Technical Education with a passion for building end-to-end data systems that solve real problems.<br><br>
+                
+                I've designed production-grade ETL pipelines, implemented Retrieval-Augmented Generation (RAG) systems, containerized applications with Docker, and deployed them on AWS. My work has directly impacted latency, performance, and scalability in fast-paced environments.<br><br>
+                
+                Currently seeking <span class="text-[#00d4ff] font-semibold">Data Engineer / AI Full Stack / Backend</span> roles where I can bring clean architecture, intelligent automation, and measurable business impact.
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="max-w-screen-2xl mx-auto px-8 py-20 bg-slate-950">
+        <h2 class="section-header text-5xl font-semibold tracking-tighter font-['Space_Grotesk'] mb-12">Experience</h2>
+        
+        <div class="space-y-16">
+            <!-- Internship 1 -->
+            <div class="grid md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-3">
+                    <div class="text-[#00d4ff] font-mono text-sm">JAN 2026 – PRESENT</div>
+                    <div class="text-2xl font-semibold mt-2">AI Full Stack Developer Intern</div>
+                    <div class="text-slate-400">DhiWare Technologies Pvt. Ltd. • Bengaluru</div>
+                </div>
+                <div class="md:col-span-9">
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex gap-4"><span class="text-[#00d4ff] text-2xl leading-none mt-px">•</span> Designed and optimized data pipelines for structured/unstructured data, <span class="font-semibold text-emerald-400">reducing response latency by 30%</span></li>
+                        <li class="flex gap-4"><span class="text-[#00d4ff] text-2xl leading-none mt-px">•</span> Implemented a full <span class="font-semibold">RAG pipeline</span> enabling efficient retrieval across large datasets</li>
+                        <li class="flex gap-4"><span class="text-[#00d4ff] text-2xl leading-none mt-px">•</span> Developed high-volume REST APIs for data ingestion, transformation &amp; storage using Spring Boot</li>
+                        <li class="flex gap-4"><span class="text-[#00d4ff] text-2xl leading-none mt-px">•</span> Containerized and deployed entire pipeline on <span class="font-semibold">AWS EC2 + Docker</span> — improved scalability &amp; reliability</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Internship 2 -->
+            <div class="grid md:grid-cols-12 gap-8 items-start border-t border-slate-800 pt-16">
+                <div class="md:col-span-3">
+                    <div class="text-[#00d4ff] font-mono text-sm">MAY 2025 – OCT 2025</div>
+                    <div class="text-2xl font-semibold mt-2">Java Developer Trainee</div>
+                    <div class="text-slate-400">TNS Foundation - Accenture • Hybrid</div>
+                </div>
+                <div class="md:col-span-9">
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex gap-4"><span class="text-[#00d4ff] text-2xl leading-none mt-px">•</span> Built backend services and data processing workflows using Spring Boot &amp; REST APIs</li>
+                        <li class="flex gap-4"><span class="text-[#00d4ff] text-2xl leading-none mt-px">•</span> Optimized SQL queries and indexing, <span class="font-semibold text-emerald-400">improving query performance by 20%</span></li>
+                        <li class="flex gap-4"><span class="text-[#00d4ff] text-2xl leading-none mt-px">•</span> Ensured reliable data flow with robust API testing, validation &amp; debugging</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="max-w-screen-2xl mx-auto px-8 py-20">
+        <h2 class="section-header text-5xl font-semibold tracking-tighter font-['Space_Grotesk'] mb-4">Featured Projects</h2>
+        <p class="text-slate-400 text-xl mb-12">From raw data to production-ready intelligent systems</p>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Project 1 -->
+            <div class="project-card bg-slate-900 border border-slate-700 rounded-3xl p-8 group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="px-4 py-1 bg-emerald-400 text-[#0a0a0a] text-xs font-bold rounded-3xl">ETL PIPELINE</span>
+                    </div>
+                    <a href="https://github.com/veeresh8088-star" target="_blank" class="text-3xl text-slate-400 group-hover:text-[#00d4ff]">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+                <h3 class="text-2xl font-semibold mt-8">Automated ETL Pipeline for Healthcare Data</h3>
+                <div class="text-emerald-400 text-sm mt-2">Python • Pandas • PostgreSQL • AWS EC2</div>
+                
+                <ul class="mt-8 space-y-3 text-slate-300">
+                    <li class="flex items-start gap-3 text-sm"><i class="fa-solid fa-check mt-1 text-emerald-400"></i>End-to-end ETL pipeline extracting data from APIs</li>
+                    <li class="flex items-start gap-3 text-sm"><i class="fa-solid fa-check mt-1 text-emerald-400"></i>Automated cleaning, normalization &amp; validation</li>
+                    <li class="flex items-start gap-3 text-sm"><i class="fa-solid fa-check mt-1 text-emerald-400"></i>Scheduled ingestion for continuous analytics updates</li>
+                </ul>
+                
+                <div class="mt-10 text-[#00d4ff] text-sm font-medium flex items-center gap-2">
+                    VIEW ON GITHUB <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="project-card bg-slate-900 border border-slate-700 rounded-3xl p-8 group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="px-4 py-1 bg-[#00d4ff] text-[#0a0a0a] text-xs font-bold rounded-3xl">FULL-STACK AI</span>
+                    </div>
+                    <a href="https://github.com/veeresh8088-star" target="_blank" class="text-3xl text-slate-400 group-hover:text-[#00d4ff]">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+                <h3 class="text-2xl font-semibold mt-8">Local AI Assistant on AWS</h3>
+                <div class="text-[#00d4ff] text-sm mt-2">Python • React.js • PostgreSQL • REST APIs • AWS EC2</div>
+                
+                <ul class="mt-8 space-y-3 text-slate-300">
+                    <li class="flex items-start gap-3 text-sm"><i class="fa-solid fa-check mt-1 text-[#00d4ff]"></i>Full-stack conversational AI with data pipeline</li>
+                    <li class="flex items-start gap-3 text-sm"><i class="fa-solid fa-check mt-1 text-[#00d4ff]"></i>Built ingestion &amp; retrieval APIs for structured/unstructured data</li>
+                    <li class="flex items-start gap-3 text-sm"><i class="fa-solid fa-check mt-1 text-[#00d4ff]"></i>Deployed on AWS EC2 for scalable production use</li>
+                </ul>
+                
+                <div class="mt-10 text-[#00d4ff] text-sm font-medium flex items-center gap-2">
+                    VIEW ON GITHUB <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <!-- Project 3 -->
+            <div class="project-card bg-slate-900 border border-slate-700 rounded-3xl p-8 group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="px-4 py-1 bg-purple-400 text-[#0a0a0a] text-xs font-bold rounded-3xl">DEEP LEARNING</span>
+                    </div>
+                    <a href="https://github.com/veeresh8088-star" target="_blank" class="text-3xl text-slate-400 group-hover:text-[#00d4ff]">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+                <h3 class="text-2xl font-semibold mt-8">Diabetic Retinopathy Detection System</h3>
+                <div class="text-purple-400 text-sm mt-2">Python • CNN • Pandas</div>
+                
+                <ul class="mt-8 space-y-3 text-slate-300">
+                    <li class="flex items-start gap-3 text-sm"><i class="fa-solid fa-check mt-1 text-purple-400"></i>Deep learning model for early blindness detection</li>
+                    <li class="flex items-start gap-3 text-sm"><i class="fa-solid fa-check mt-1 text-purple-400"></i>Automated preprocessing pipeline for large image datasets</li>
+                    <li class="flex items-start gap-3 text-sm"><i class="fa-solid fa-check mt-1 text-purple-400"></i>Optimized feature extraction &amp; accuracy improvement</li>
+                </ul>
+                
+                <div class="mt-10 text-[#00d4ff] text-sm font-medium flex items-center gap-2">
+                    VIEW ON GITHUB <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="max-w-screen-2xl mx-auto px-8 py-20 bg-slate-950">
+        <h2 class="section-header text-5xl font-semibold tracking-tighter font-['Space_Grotesk'] mb-12">Technical Arsenal</h2>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="bg-slate-900 p-8 rounded-3xl border border-slate-700">
+                <h4 class="uppercase text-xs tracking-widest mb-6 text-slate-400">Programming</h4>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-6 py-3 bg-slate-800 rounded-3xl text-lg">Python</span>
+                    <span class="px-6 py-3 bg-slate-800 rounded-3xl text-lg">SQL</span>
+                    <span class="px-6 py-3 bg-slate-800 rounded-3xl text-lg">Java</span>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900 p-8 rounded-3xl border border-slate-700">
+                <h4 class="uppercase text-xs tracking-widest mb-6 text-slate-400">Data Engineering</h4>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-6 py-3 bg-emerald-400/10 text-emerald-400 rounded-3xl">ETL/ELT Pipelines</span>
+                    <span class="px-6 py-3 bg-emerald-400/10 text-emerald-400 rounded-3xl">Data Modeling</span>
+                    <span class="px-6 py-3 bg-emerald-400/10 text-emerald-400 rounded-3xl">RAG Pipeline</span>
+                    <span class="px-6 py-3 bg-emerald-400/10 text-emerald-400 rounded-3xl">Pandas</span>
+                    <span class="px-6 py-3 bg-emerald-400/10 text-emerald-400 rounded-3xl">Apache Spark</span>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900 p-8 rounded-3xl border border-slate-700">
+                <h4 class="uppercase text-xs tracking-widest mb-6 text-slate-400">Cloud &amp; DevOps</h4>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-6 py-3 bg-[#00d4ff]/10 text-[#00d4ff] rounded-3xl">AWS EC2</span>
+                    <span class="px-6 py-3 bg-[#00d4ff]/10 text-[#00d4ff] rounded-3xl">Docker</span>
+                    <span class="px-6 py-3 bg-[#00d4ff]/10 text-[#00d4ff] rounded-3xl">Git</span>
+                    <span class="px-6 py-3 bg-[#00d4ff]/10 text-[#00d4ff] rounded-3xl">Airflow Concepts</span>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900 p-8 rounded-3xl border border-slate-700">
+                <h4 class="uppercase text-xs tracking-widest mb-6 text-slate-400">Backend &amp; Databases</h4>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-6 py-3 bg-slate-800 rounded-3xl">REST APIs</span>
+                    <span class="px-6 py-3 bg-slate-800 rounded-3xl">Spring Boot</span>
+                    <span class="px-6 py-3 bg-slate-800 rounded-3xl">PostgreSQL</span>
+                    <span class="px-6 py-3 bg-slate-800 rounded-3xl">MySQL</span>
+                    <span class="px-6 py-3 bg-slate-800 rounded-3xl">MongoDB</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="max-w-screen-2xl mx-auto px-8 py-20">
+        <h2 class="section-header text-5xl font-semibold tracking-tighter font-['Space_Grotesk'] mb-12">Education</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-slate-900 rounded-3xl p-8">
+                <div class="text-emerald-400 text-sm font-medium">JSS ACADEMY OF TECHNICAL EDUCATION • BENGALURU</div>
+                <div class="text-3xl font-semibold mt-6">Bachelor of Engineering in Information Science</div>
+                <div class="flex justify-between mt-8 text-xl">
+                    <span>CGPA: <span class="text-[#00d4ff]">8.51/10</span></span>
+                    <span>2022 — 2026</span>
+                </div>
+            </div>
+            <div class="bg-slate-900 rounded-3xl p-8">
+                <div class="text-emerald-400 text-sm font-medium">JNANAAMRUTHA PU COLLEGE • BALLARI</div>
+                <div class="text-3xl font-semibold mt-6">Pre-University Course (Class 12)</div>
+                <div class="flex justify-between mt-8 text-xl">
+                    <span>Score: <span class="text-[#00d4ff]">87.83%</span></span>
+                    <span>Apr 2022</span>
+                </div>
+            </div>
+            <div class="bg-slate-900 rounded-3xl p-8">
+                <div class="text-emerald-400 text-sm font-medium">ST. JOSEPH’S HIGH SCHOOL • BALLARI</div>
+                <div class="text-3xl font-semibold mt-6">Secondary School (Class 10)</div>
+                <div class="flex justify-between mt-8 text-xl">
+                    <span>Score: <span class="text-[#00d4ff]">89.28%</span></span>
+                    <span>Jul 2020</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="max-w-screen-2xl mx-auto px-8 py-20 bg-slate-950">
+        <h2 class="section-header text-5xl font-semibold tracking-tighter font-['Space_Grotesk'] mb-12">Certifications</h2>
+        <div class="flex flex-wrap gap-6">
+            <div class="flex-1 min-w-[280px] bg-slate-900 rounded-3xl p-8 flex items-center gap-6">
+                <i class="fa-solid fa-certificate text-4xl text-amber-400"></i>
+                <div>
+                    <div class="font-semibold">Programming using Java</div>
+                    <div class="text-slate-400 text-sm">Infosys</div>
+                </div>
+            </div>
+            <div class="flex-1 min-w-[280px] bg-slate-900 rounded-3xl p-8 flex items-center gap-6">
+                <i class="fa-solid fa-certificate text-4xl text-amber-400"></i>
+                <div>
+                    <div class="font-semibold">SQL</div>
+                    <div class="text-slate-400 text-sm">HackerRank</div>
+                </div>
+            </div>
+            <div class="flex-1 min-w-[280px] bg-slate-900 rounded-3xl p-8 flex items-center gap-6">
+                <i class="fa-solid fa-certificate text-4xl text-amber-400"></i>
+                <div>
+                    <div class="font-semibold">Networking Basics</div>
+                    <div class="text-slate-400 text-sm">Cisco</div>
+                </div>
+            </div>
+            <div class="flex-1 min-w-[280px] bg-slate-900 rounded-3xl p-8 flex items-center gap-6">
+                <i class="fa-solid fa-certificate text-4xl text-amber-400"></i>
+                <div>
+                    <div class="font-semibold">AI &amp; ML</div>
+                    <div class="text-slate-400 text-sm">Infosys</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="bg-gradient-to-r from-[#00d4ff] to-emerald-400 text-[#0a0a0a] py-20">
+        <div class="max-w-screen-2xl mx-auto px-8 text-center">
+            <h2 class="text-6xl font-semibold tracking-tighter font-['Space_Grotesk']">Ready to build the future together?</h2>
+            <p class="text-2xl mt-6 opacity-90">Let's connect — I'm actively looking for full-time opportunities starting June 2026</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mt-12">
+                <a href="mailto:veereshv2004@gmail.com" class="flex items-center gap-4 text-2xl font-semibold px-10 py-6 bg-white rounded-3xl">
+                    <i class="fa-solid fa-envelope"></i>
+                    Email me
+                </a>
+                <a href="https://linkedin.com/in/v-veeresh" target="_blank" class="flex items-center gap-4 text-2xl font-semibold px-10 py-6 bg-white rounded-3xl">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/veeresh8088-star" target="_blank" class="flex items-center gap-4 text-2xl font-semibold px-10 py-6 bg-white rounded-3xl">
+                    <i class="fab fa-github"></i>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#0a0a0a] text-slate-400 py-8 text-center text-sm">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            © 2026 V Veeresh • Built with passion for data &amp; AI • 
+            <a href="https://github.com/veeresh8088-star" target="_blank" class="underline">Portfolio source on GitHub</a>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded
+        function initializeTailwind() {
+            // No need for extra config — using standard + arbitrary values
+        }
+        
+        // Animate stats
+        function animateStats() {
+            const stats = [
+                { id: 'stat-1', start: 0, end: 30, suffix: '%' },
+                { id: 'stat-2', start: 0, end: 20, suffix: '%' },
+                { id: 'stat-3', start: 0, end: 3, suffix: '' }
+            ]
+            
+            stats.forEach(stat => {
+                let current = stat.start
+                const increment = Math.ceil((stat.end - stat.start) / 25)
+                const element = document.getElementById(stat.id)
+                
+                const timer = setInterval(() => {
+                    current += increment
+                    if (current >= stat.end) {
+                        current = stat.end
+                        clearInterval(timer)
+                    }
+                    element.textContent = current + stat.suffix
+                }, 30)
+            })
+        }
+        
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            const icon = document.getElementById('menu-icon')
+            menu.classList.toggle('hidden')
+            
+            if (!menu.classList.contains('hidden')) {
+                icon.classList.replace('fa-bars', 'fa-xmark')
+            } else {
+                icon.classList.replace('fa-xmark', 'fa-bars')
+            }
+        }
+        
+        // Fake resume download (user should replace the link)
+        function downloadResume() {
+            const link = document.createElement('a')
+            link.href = 'V_Veeresh_Resume_DA.pdf'   // ← Replace with your hosted PDF URL
+            link.download = 'V_Veeresh_Resume.pdf'
+            document.body.appendChild(link)
+            link.click()
+            document.body.removeChild(link)
+            
+            // Toast message
+            const toast = document.createElement('div')
+            toast.innerHTML = `
+                <div class="fixed bottom-6 right-6 bg-[#00d4ff] text-[#0a0a0a] px-8 py-4 rounded-3xl font-medium shadow-2xl flex items-center gap-3 z-[9999]">
+                    <i class="fa-solid fa-check-circle"></i>
+                    Resume downloaded — thank you!
+                </div>`
+            document.body.appendChild(toast.firstElementChild)
+            setTimeout(() => toast.firstElementChild.remove(), 3000)
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') === '#') return
+                e.preventDefault()
+                const target = document.querySelector(this.getAttribute('href'))
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' })
+                }
+            })
+        })
+        
+        // Initialize everything
+        window.onload = function() {
+            initializeTailwind()
+            animateStats()
+            console.log('%c🚀 Portfolio for V Veeresh loaded successfully! Ready to impress recruiters.', 'color:#00d4ff; font-family:monospace; font-size:13px')
+        }
+    </script>
+</body>
+</html>
